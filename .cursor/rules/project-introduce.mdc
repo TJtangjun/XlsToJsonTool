@@ -1,0 +1,29 @@
+---
+alwaysApply: true
+---
+
+# Features
+- Convert xlsx file to json file
+
+# details
+- UTF-8 encoding
+- user can choose a xlsx file to convert
+- user can choose a column range to convert
+- use first row as field names
+- convert data until hit the first empty row
+- save result to a json file, named as the input file name with .json extension
+- when task finished, show a message box to notify user
+
+# result format example
+```json
+[
+    {"word":"example","meaning":"example meaning"},
+    {"word":"example2","meaning":"example2 meaning"}
+]
+```
+
+# Technical requirements
+- use C# and Windows Forms
+- based dotnet 8.0
+- installed packages:
+    - ClosedXML
