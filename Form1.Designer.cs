@@ -43,6 +43,7 @@ namespace XlsToJsonTool
             this.btnConvert = new Button();
             this.lblHint = new Label();
             this.lblStatus = new Label();
+            this.chkWriteIndented = new CheckBox();
             this.grpColumnRange.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -123,13 +124,25 @@ namespace XlsToJsonTool
             this.txtStartCol.TabIndex = 1;
             this.txtStartCol.Text = "A";
             // 
+            // chkWriteIndented
+            // 
+            this.chkWriteIndented.AutoSize = true;
+            this.chkWriteIndented.Checked = true;
+            this.chkWriteIndented.CheckState = CheckState.Checked;
+            this.chkWriteIndented.Location = new Point(12, 145);
+            this.chkWriteIndented.Name = "chkWriteIndented";
+            this.chkWriteIndented.Size = new Size(160, 24);
+            this.chkWriteIndented.TabIndex = 4;
+            this.chkWriteIndented.Text = "JSON 成员内部换行";
+            this.chkWriteIndented.UseVisualStyleBackColor = true;
+            // 
             // btnConvert
             // 
             this.btnConvert.Anchor = AnchorStyles.Top | AnchorStyles.Left;
-            this.btnConvert.Location = new Point(12, 158);
+            this.btnConvert.Location = new Point(12, 180);
             this.btnConvert.Name = "btnConvert";
             this.btnConvert.Size = new Size(140, 36);
-            this.btnConvert.TabIndex = 4;
+            this.btnConvert.TabIndex = 5;
             this.btnConvert.Text = "转换为 JSON";
             this.btnConvert.UseVisualStyleBackColor = true;
             this.btnConvert.Click += this.btnConvert_Click;
@@ -137,20 +150,20 @@ namespace XlsToJsonTool
             // lblHint
             // 
             this.lblHint.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            this.lblHint.Location = new Point(168, 158);
+            this.lblHint.Location = new Point(168, 180);
             this.lblHint.Name = "lblHint";
             this.lblHint.Size = new Size(570, 36);
-            this.lblHint.TabIndex = 5;
+            this.lblHint.TabIndex = 6;
             this.lblHint.Text = "说明：第一行作为字段名；从第二行开始读取；当“选定列范围内整行都为空”时停止。";
             this.lblHint.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblStatus
             // 
             this.lblStatus.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            this.lblStatus.Location = new Point(12, 210);
+            this.lblStatus.Location = new Point(12, 230);
             this.lblStatus.Name = "lblStatus";
             this.lblStatus.Size = new Size(726, 26);
-            this.lblStatus.TabIndex = 6;
+            this.lblStatus.TabIndex = 7;
             this.lblStatus.Text = "状态：等待操作";
             this.lblStatus.TextAlign = ContentAlignment.MiddleLeft;
             // 
@@ -158,7 +171,8 @@ namespace XlsToJsonTool
             // 
             this.AutoScaleDimensions = new SizeF(8F, 20F);
             this.AutoScaleMode = AutoScaleMode.Font;
-            this.ClientSize = new Size(750, 260);
+            this.ClientSize = new Size(750, 280);
+            this.Controls.Add(this.chkWriteIndented);
             this.Controls.Add(this.lblStatus);
             this.Controls.Add(this.lblHint);
             this.Controls.Add(this.btnConvert);
@@ -187,6 +201,7 @@ namespace XlsToJsonTool
         private TextBox txtEndCol;
         private Label lblStartCol;
         private TextBox txtStartCol;
+        private CheckBox chkWriteIndented;
         private Button btnConvert;
         private Label lblHint;
         private Label lblStatus;

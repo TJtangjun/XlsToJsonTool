@@ -48,6 +48,7 @@ namespace XlsToJsonTool
                 // 列范围支持：A / 1 这种格式
                 var startColText = txtStartCol.Text.Trim();
                 var endColText = txtEndCol.Text.Trim();
+                var writeIndented = chkWriteIndented.Checked;
 
                 int startCol = ParseExcelColumn(startColText);
                 int endCol = ParseExcelColumn(endColText);
@@ -66,7 +67,7 @@ namespace XlsToJsonTool
                 var jsonPath = Path.ChangeExtension(xlsxPath, ".json");
 
                 // IO/CPU 稍重，放到后台线程，避免界面卡顿
-                var result = await Task.Run(() => ConvertXlsxToJson(xlsxPath, startCol, endCol));
+                var result = await Task.Run(() => ConvertXlsxToJson(xlsxPath, startCol, endCol, writeIndented));
 
                 // UTF-8 输出（无 BOM）。如果你希望带 BOM，改为 new UTF8Encoding(true)
                 File.WriteAllText(jsonPath, result, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
@@ -86,7 +87,7 @@ namespace XlsToJsonTool
             }
         }
 
-        private static string ConvertXlsxToJson(string xlsxPath, int startCol, int endCol)
+        private static string ConvertXlsxToJson(string xlsxPath, int startCol, int endCol, bool writeIndented)
         {
             using var workbook = new XLWorkbook(xlsxPath);
             var worksheet = workbook.Worksheets.FirstOrDefault()
@@ -140,15 +141,43 @@ namespace XlsToJsonTool
                 row++;
             }
 
-            // JSON 输出格式示例要求数组对象；这里使用缩进，便于阅读。
-            // UnsafeRelaxedJsonEscaping：避免中文等字符被转义成 \uXXXX，输出更直观。
-            var options = new JsonSerializerOptions
-            {
-                WriteIndented = true,
-                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-            };
+            // JSON 输出格式处理
+            var encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping;
 
-            return JsonSerializer.Serialize(rows, options);
+            if (writeIndented)
+            {
+                // 标准缩进：成员内部也会换行
+                var options = new JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                    Encoder = encoder
+                };
+                return JsonSerializer.Serialize(rows, options);
+            }
+            else
+            {
+                // 每一行 Excel 对应 JSON 数组中的一行（成员内部不换行）
+                var options = new JsonSerializerOptions
+                {
+                    WriteIndented = false,
+                    Encoder = encoder
+                };
+
+                var sb = new StringBuilder();
+                sb.AppendLine("[");
+                for (int i = 0; i < rows.Count; i++)
+                {
+                    var jsonRow = JsonSerializer.Serialize(rows[i], options);
+                    sb.Append("    ").Append(jsonRow);
+                    if (i < rows.Count - 1)
+                    {
+                        sb.Append(",");
+                    }
+                    sb.AppendLine();
+                }
+                sb.Append("]");
+                return sb.ToString();
+            }
         }
 
         private static int ParseExcelColumn(string text)
